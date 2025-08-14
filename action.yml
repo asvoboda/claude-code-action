@@ -119,6 +119,17 @@ inputs:
     required: false
     default: ""
 
+  # Bun configuration
+  # See options in https://github.com/oven-sh/setup-bun/blob/main/action.yml
+  bun_registries:
+    description: "List of package registries"
+    required: false
+    default: null
+  bun_download_url:
+    description: "Override the URL to download Bun from. This skips version resolution and verifying AVX2 support."
+    required: false
+    default: null
+
 outputs:
   execution_file:
     description: "Path to the Claude Code execution output file"
@@ -134,6 +145,8 @@ runs:
       uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # https://github.com/oven-sh/setup-bun/releases/tag/v2.0.2
       with:
         bun-version: 1.2.11
+        registries: ${{ inputs.bun_registries }}
+        bun-download-url: ${{ inputs.bun_download_url }}
 
     - name: Install Dependencies
       shell: bash
